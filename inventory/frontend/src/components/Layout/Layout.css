@@ -1,0 +1,152 @@
+.hms-sidebar {
+  width: 240px;
+  background: #111117;
+  border-right: 1px solid #1e1e26;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hms-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: white;
+  font-weight: 600;
+}
+
+.hms-brand-mark {
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(135deg, #8b7cf6, #5fa8f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.hms-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.hms-nav-label {
+  color: gray;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.hms-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  background: transparent;
+  border: none;
+  color: #b6b6bf;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.hms-nav-item:hover {
+  background: #1a1a22;
+}
+
+.hms-nav-item.is-active {
+  background: #4b3fd6;
+  color: white;
+}
+
+/* ================= TOPBAR ================= */
+
+.hms-topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 30px;
+border-bottom:1px solid #24242e;
+background:#111117;
+}
+
+.hms-search{
+display:flex;
+align-items:center;
+gap:10px;
+background:#1b1b24;
+padding:10px 14px;
+border-radius:10px;
+width:340px;
+color:#888;
+}
+
+.hms-search input{
+background:transparent;
+border:none;
+outline:none;
+color:white;
+width:100%;
+font-size:14px;
+}
+
+.hms-topbar-actions{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.hms-icon-btn{
+width:40px;
+height:40px;
+border:none;
+border-radius:10px;
+background:#1b1b24;
+color:white;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.hms-profile{
+display:flex;
+align-items:center;
+gap:10px;
+background:#1b1b24;
+padding:6px 12px;
+border-radius:10px;
+}
+
+.hms-avatar{
+width:36px;
+height:36px;
+border-radius:50%;
+background:#8B7CF6;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+color:white;
+}
+
+.hms-profile-text{
+display:flex;
+flex-direction:column;
+}
+
+.hms-profile-name{
+font-size:14px;
+font-weight:600;
+color:white;
+}
+
+.hms-profile-role{
+font-size:12px;
+color:#999;
+}
+
+
+

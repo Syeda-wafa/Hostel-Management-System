@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records - SafeX Hostel</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0d0d12;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #f0f0f2;
+        }
+
+        .hms-shell {
+            display: flex;
+            min-height: 100vh;
+            background: #0d0d12;
+        }
+
+        .hms-sidebar {
+            width: 240px;
+            background: #111117;
+            border-right: 1px solid #1e1e26;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .hms-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .hms-brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #8b7cf6, #5fa8f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #0d0d12;
+        }
+
+        .hms-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .hms-nav-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6b6b76;
+            padding: 0 10px;
+            margin: 0 0 6px;
+        }
+
+        .hms-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #b6b6bf;
+            font-size: 13.5px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .hms-nav-item svg {
+            flex-shrink: 0;
+            color: #6b6b76;
+        }
+
+        .hms-nav-item:hover {
+            background: #1a1a22;
+            color: #f0f0f2;
+        }
+
+        .hms-nav-item:hover svg {
+            color: #f0f0f2;
+        }
+
+        .hms-nav-item.is-active {
+            background: #4b3fd6;
+            color: #ffffff;
+        }
+
+        .hms-nav-item.is-active svg {
+            color: #ffffff;
+        }
+
+        .hms-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            margin-left: 240px;
+            padding: 30px 40px;
+        }
+
+        .hms-content {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .hms-welcome h1 {
+            font-size: 22px;
+            font-weight: 500;
+            margin: 0 0 4px;
+            background: linear-gradient(135deg, #00d4ff, #a855f7, #ff4466);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hms-welcome p {
+            font-size: 13.5px;
+            color: #8a8a94;
+            margin: 0;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #8b7cf6, #5fa8f5);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            margin-left: auto;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 124, 246, 0.3);
+        }
+
+        .hms-stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .hms-stat-card {
+            background: #16161d;
+            border: 1px solid #24242e;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hms-stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .hms-stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+
+        .tint-purple {
+            background: rgba(139, 124, 246, 0.15);
+            color: #a99bf8;
+        }
+        .tint-blue {
+            background: rgba(95, 168, 245, 0.15);
+            color: #7fbcf8;
+        }
+        .tint-green {
+            background: rgba(61, 220, 151, 0.15);
+            color: #5fe0ae;
+        }
+        .tint-amber {
+            background: rgba(232, 165, 95, 0.15);
+            color: #f0bd82;
+        }
+        .tint-pink {
+            background: rgba(214, 95, 160, 0.15);
+            color: #e88bc0;
+        }
+
+        .hms-stat-value {
+            font-size: 19px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .hms-stat-label {
+            font-size: 12px;
+            color: #8a8a94;
+            margin: 2px 0 0;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #24242e;
+            background: #16161d;
+            color: #f0f0f2;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #8b7cf6;
+        }
+
+        .search-input::placeholder {
+            color: #6b6b76;
+        }
+
+        .table-container {
+            background: #16161d;
+            border: 1px solid #24242e;
+            border-radius: 12px;
+            overflow: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #111117;
+            color: #8a8a94;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #1e1e26;
+            color: #dcdce0;
+        }
+
+        tr:hover {
+            background: #1a1a22;
+        }
+
+        tr.clickable-row {
+            cursor: pointer;
+        }
+
+        .status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .status.active {
+            background: rgba(61, 220, 151, 0.15);
+            color: #5fe0ae;
+        }
+
+        .status.vacated {
+            background: rgba(214, 95, 160, 0.15);
+            color: #e88bc0;
+        }
+
+        .vacated-badge {
+            font-size: 11px;
+            color: #e88bc0;
+            background: rgba(214, 95, 160, 0.1);
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin-left: 6px;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-icon.edit:hover {
+            background: rgba(232, 165, 95, 0.2);
+        }
+        .btn-icon.delete:hover {
+            background: rgba(232, 132, 95, 0.2);
+        }
+        .btn-icon.view:hover {
+            background: rgba(95, 168, 245, 0.2);
+        }
+
+        .filter-badge {
+            display: inline-block;
+            background: #1a1a22;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #8a8a94;
+            margin-bottom: 16px;
+        }
+        .filter-badge .clear-filter {
+            color: #8b7cf6;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+        .filter-badge .clear-filter:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            color: #6b6b76;
+            text-align: center;
+            padding: 40px;
+        }
+        .error {
+            background: rgba(232, 132, 95, 0.2);
+            color: #e8845f;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .empty {
+            color: #6b6b76;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: #16161d;
+            border-radius: 16px;
+            padding: 35px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid #24242e;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .modal-header h2 {
+            font-size: 22px;
+            margin: 0;
+            color: #f0f0f2;
+        }
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #6b6b76;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .modal-close:hover {
+            color: #f0f0f2;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            color: #8a8a94;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .form-group label .required {
+            color: #e8845f;
+        }
+        .form-group input,
+        .form-group select {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #24242e;
+            background: #0d0d12;
+            color: #f0f0f2;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8b7cf6;
+        }
+        .form-group input::placeholder {
+            color: #6b6b76;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #1e1e26;
+        }
+        .btn-cancel {
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: 1px solid #24242e;
+            background: transparent;
+            color: #8a8a94;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-cancel:hover {
+            background: #1a1a22;
+            color: #f0f0f2;
+        }
+        .btn-submit {
+            padding: 10px 28px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #8b7cf6, #5fa8f5);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-submit:hover {
+            box-shadow: 0 4px 20px rgba(139, 124, 246, 0.3);
+        }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .detail-item {
+            padding: 12px;
+            background: #0d0d12;
+            border-radius: 8px;
+            border: 1px solid #1e1e26;
+        }
+        .detail-item .label {
+            color: #6b6b76;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .detail-item .value {
+            color: #f0f0f2;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: block;
+        }
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .room-student-name {
+            color: #8b7cf6;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .room-student-name:hover {
+            background: rgba(139, 124, 246, 0.15);
+            transform: scale(1.05);
+        }
+        .room-student-name.vacated {
+            color: #e88bc0;
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        .room-student-name.vacated:hover {
+            background: rgba(214, 95, 160, 0.15);
+            transform: scale(1.05);
+        }
+        .room-card {
+            background: #0d0d12;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #1e1e26;
+            transition: all 0.3s;
+        }
+        .room-card:hover {
+            border-color: #8b7cf6;
+            box-shadow: 0 4px 20px rgba(139, 124, 246, 0.1);
+        }
+        .room-card h3 {
+            color: #8b7cf6;
+            margin-bottom: 8px;
+        }
+        .room-students {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            padding: 16px 24px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            min-width: 300px;
+            max-width: 450px;
+            animation: slideRight 0.4s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toast.success {
+            background: linear-gradient(135deg, #3ddc97, #2ecc71);
+        }
+        .toast.error {
+            background: linear-gradient(135deg, #e8845f, #e74c3c);
+        }
+        .toast .toast-icon {
+            font-size: 24px;
+        }
+        .toast .toast-close {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 18px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        .toast .toast-close:hover {
+            color: #fff;
+        }
+        @keyframes slideRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+        }
+
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .confirm-modal.show {
+            display: flex;
+        }
+        .confirm-content {
+            background: #16161d;
+            border-radius: 16px;
+            padding: 35px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #24242e;
+            animation: slideIn 0.3s ease;
+        }
+        .confirm-content .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        .confirm-content h3 {
+            color: #f0f0f2;
+            margin-bottom: 8px;
+        }
+        .confirm-content p {
+            color: #8a8a94;
+            margin-bottom: 20px;
+        }
+        .confirm-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .confirm-actions button {
+            padding: 10px 28px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-confirm-yes {
+            background: #e8845f;
+            color: #fff;
+        }
+        .btn-confirm-yes:hover {
+            background: #e06b3a;
+        }
+        .btn-confirm-no {
+            background: #1a1a22;
+            color: #8a8a94;
+        }
+        .btn-confirm-no:hover {
+            background: #2a2a32;
+            color: #f0f0f2;
+        }
+
+        .modal-rooms {
+            z-index: 999;
+        }
+        .modal-detail {
+            z-index: 1000;
+        }
+
+        @media (max-width: 1100px) {
+            .hms-stats-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hms-sidebar {
+                display: none;
+            }
+            .hms-main {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .hms-stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hms-shell">
+        <aside class="hms-sidebar">
+            <div class="hms-brand">
+                <div class="hms-brand-mark">H</div>
+                <span>Hostel MS</span>
+            </div>
+
+            <nav class="hms-nav">
+                <p class="hms-nav-label">Main</p>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Dashboard
+                </button>
+
+                <button class="hms-nav-item is-active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    Students
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Rooms
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    Fees
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <path d="M8 14h.01"/>
+                        <path d="M12 14h.01"/>
+                        <path d="M16 14h.01"/>
+                        <path d="M8 18h.01"/>
+                        <path d="M12 18h.01"/>
+                        <path d="M16 18h.01"/>
+                    </svg>
+                    Attendance
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Visitors
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        <line x1="9" y1="9" x2="15" y2="9"/>
+                        <line x1="9" y1="13" x2="15" y2="13"/>
+                    </svg>
+                    Complaints
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    Notice board
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    Reports
+                </button>
+
+                <button class="hms-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v2"/>
+                        <path d="M12 21v2"/>
+                        <path d="M4.22 4.22l1.42 1.42"/>
+                        <path d="M18.36 18.36l1.42 1.42"/>
+                        <path d="M1 12h2"/>
+                        <path d="M21 12h2"/>
+                        <path d="M4.22 19.78l1.42-1.42"/>
+                        <path d="M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    Settings
+                </button>
+            </nav>
+        </aside>
+
+        <main class="hms-main">
+            <div class="hms-content">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+                    <div class="hms-welcome">
+                        <h1>👨‍🎓 Student Records</h1>
+                        <p>Manage all hostel residents</p>
+                    </div>
+                    <button class="btn-add" onclick="openAddModal()">➕ Add New Student</button>
+                </div>
+
+                <div class="hms-stats-row" id="stats">
+                    <div class="hms-stat-card" onclick="filterByStatus('all')">
+                        <div class="hms-stat-icon tint-purple">📊</div>
+                        <div class="hms-stat-text">
+                            <p class="hms-stat-value" id="total">0</p>
+                            <p class="hms-stat-label">Total Students</p>
+                        </div>
+                    </div>
+                    <div class="hms-stat-card" onclick="filterByStatus('active')">
+                        <div class="hms-stat-icon tint-green">✅</div>
+                        <div class="hms-stat-text">
+                            <p class="hms-stat-value" id="active">0</p>
+                            <p class="hms-stat-label">Active</p>
+                        </div>
+                    </div>
+                    <div class="hms-stat-card" onclick="filterByStatus('vacated')">
+                        <div class="hms-stat-icon tint-pink">🚫</div>
+                        <div class="hms-stat-text">
+                            <p class="hms-stat-value" id="vacated">0</p>
+                            <p class="hms-stat-label">Vacated</p>
+                        </div>
+                    </div>
+                    <div class="hms-stat-card" onclick="viewRooms()">
+                        <div class="hms-stat-icon tint-blue">🏠</div>
+                        <div class="hms-stat-text">
+                            <p class="hms-stat-value" id="rooms">0</p>
+                            <p class="hms-stat-label">Rooms</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="filterBadge" style="display:none;" class="filter-badge">
+                    Showing: <span id="filterText">All</span>
+                    <span class="clear-filter" onclick="clearFilter()">✕ Clear</span>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="🔍 Search by name, email or phone..." oninput="searchStudents(this.value)">
+                </div>
+
+                <div class="table-container" id="table-container">
+                    <div class="loading">Loading students...</div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ========== STUDENT FORM MODAL ========== -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">➕ Add New Student</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <form id="studentForm" onsubmit="submitForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contact <span class="required">*</span></label>
+                        <input type="text" id="contact" placeholder="03XX-XXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Emergency Contact</label>
+                        <input type="text" id="emergency_contact" placeholder="03XX-XXXXXXX">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="student@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>CNIC</label>
+                        <input type="text" id="cnic" placeholder="12345-1234567-1">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Guardian Name</label>
+                        <input type="text" id="guardian_name" placeholder="Guardian's full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Guardian Contact</label>
+                        <input type="text" id="guardian_contact" placeholder="03XX-XXXXXXX">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Room Number</label>
+                        <input type="text" id="room" placeholder="e.g., 1, 101, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label>Allocation Date</label>
+                        <input type="date" id="allocation_date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" placeholder="Optional username">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="status">
+                            <option value="active">Active</option>
+                            <option value="vacated">Vacated</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-submit" id="submitBtn">💾 Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== DETAIL MODAL ========== -->
+    <div class="modal modal-detail" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>👤 Student Details</h2>
+                <button class="modal-close" onclick="closeDetailModal()">✕</button>
+            </div>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- ========== ROOMS MODAL ========== -->
+    <div class="modal modal-rooms" id="roomsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏠 Rooms Overview</h2>
+                <button class="modal-close" onclick="closeRoomsModal()">✕</button>
+            </div>
+            <div id="roomsContent"></div>
+        </div>
+    </div>
+
+    <!-- ========== CONFIRM DELETE MODAL ========== -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-content">
+            <div class="icon">⚠️</div>
+            <h3>Are you sure?</h3>
+            <p>This student will be marked as <strong>Vacated</strong>. They won't be deleted permanently.</p>
+            <div class="confirm-actions">
+                <button class="btn-confirm-no" onclick="closeConfirm()">Cancel</button>
+                <button class="btn-confirm-yes" id="confirmDeleteBtn">Yes, Mark Vacated</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TOAST ========== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let isEditing = false;
+        let editId = null;
+        let deleteTargetId = null;
+        let allStudents = [];
+        let currentFilter = 'all';
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const icons = { success: '✅', error: '❌' };
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                    <span class="toast-icon">${icons[type] || 'ℹ️'}</span>
+                    <span>${message}</span>
+                    <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+                `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.4s ease forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        async function fetchStudents() {
+            try {
+                const res = await fetch(`${API_URL}/residents`);
+                const data = await res.json();
+                if (data.success) {
+                    allStudents = data.data;
+                    renderTable(allStudents);
+                    updateStats(allStudents);
+                }
+            } catch (e) {
+                document.getElementById('table-container').innerHTML = `<div class="error">⚠️ Cannot connect to backend! Make sure Flask is running on http://localhost:5000</div>`;
+            }
+        }
+
+        function updateStats(students) {
+            document.getElementById('total').textContent = students.length;
+            document.getElementById('active').textContent = students.filter(s => s.status === 'active').length;
+            document.getElementById('vacated').textContent = students.filter(s => s.status === 'vacated').length;
+            const rooms = [...new Set(students.filter(s => s.room).map(s => s.room))];
+            document.getElementById('rooms').textContent = rooms.length || '0';
+        }
+
+        function filterByStatus(status) {
+            currentFilter = status;
+            let filtered = allStudents;
+            if (status === 'active') {
+                filtered = allStudents.filter(s => s.status === 'active');
+            } else if (status === 'vacated') {
+                filtered = allStudents.filter(s => s.status === 'vacated');
+            }
+            renderTable(filtered);
+            document.getElementById('filterBadge').style.display = 'block';
+            document.getElementById('filterText').textContent = status === 'all' ? 'All Students' : status.charAt(0).toUpperCase() + status.slice(1);
+        }
+
+        function clearFilter() {
+            currentFilter = 'all';
+            renderTable(allStudents);
+            document.getElementById('filterBadge').style.display = 'none';
+        }
+
+        function viewRooms() {
+            const rooms = {};
+            allStudents.forEach(s => {
+                if (s.room) {
+                    if (!rooms[s.room]) rooms[s.room] = [];
+                    rooms[s.room].push(s);
+                }
+            });
+            let html = '';
+            if (Object.keys(rooms).length === 0) {
+                html = '<div class="empty">No rooms assigned yet</div>';
+            } else {
+                html = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">`;
+                Object.keys(rooms).sort().forEach(room => {
+                    html += `
+                            <div class="room-card">
+                                <h3>🏠 Room ${room}</h3>
+                                <div class="room-students">
+                                    ${rooms[room].map(s => 
+                                        s.status === 'vacated'
+                                            ? `<span class="room-student-name vacated" onclick="viewStudentDetails(${s.resident_id})">👤 ${s.name} (Vacated)</span>`
+                                            : `<span class="room-student-name" onclick="viewStudentDetails(${s.resident_id})">👤 ${s.name}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        `;
+                });
+                html += `</div>`;
+            }
+            document.getElementById('roomsContent').innerHTML = html;
+            document.getElementById('roomsModal').classList.add('show');
+        }
+
+        function closeRoomsModal() {
+            document.getElementById('roomsModal').classList.remove('show');
+        }
+
+        function renderTable(students) {
+            if (!students || students.length === 0) {
+                document.getElementById('table-container').innerHTML = `<div class="empty">No students found</div>`;
+                return;
+            }
+            let html = `<table>
+                    <thead><tr>
+                        <th>ID</th><th>Name</th><th>Gender</th><th>Contact</th>
+                        <th>Emergency</th><th>Room</th><th>Status</th><th>Actions</th>
+                    </tr></thead><tbody>`;
+            students.forEach(s => {
+                const isVacated = s.status === 'vacated';
+                html += `<tr class="clickable-row" onclick="viewStudentDetails(${s.resident_id})">
+                        <td>${s.resident_id}</td>
+                        <td>${isVacated ? `<span style="color:#6b6b76;">${s.name} <span class="vacated-badge">Vacated</span></span>` : `<strong style="color:#8b7cf6;">${s.name}</strong>`}</td>
+                        <td>${s.gender || '-'}</td>
+                        <td>${s.contact}</td>
+                        <td>${s.emergency_contact || '-'}</td>
+                        <td>${s.room || '-'}</td>
+                        <td><span class="status ${s.status}">${s.status}</span></td>
+                        <td onclick="event.stopPropagation();">
+                            ${isVacated ? 
+                                `<span style="color:#6b6b76;font-size:12px;">🔒 View Only</span>` :
+                                `
+                                <button class="btn-icon view" onclick='viewStudentDetails(${s.resident_id})' title="View">👁️</button>
+                                <button class="btn-icon edit" onclick='openEditModal(${JSON.stringify(s)})' title="Edit">✏️</button>
+                                <button class="btn-icon delete" onclick='openConfirmModal(${s.resident_id})' title="Delete">🗑️</button>
+                                `
+                            }
+                        </td>
+                    </tr>`;
+            });
+            html += `</tbody></table>`;
+            document.getElementById('table-container').innerHTML = html;
+        }
+
+        function viewStudentDetails(id) {
+            const student = allStudents.find(s => s.resident_id === id);
+            if (!student) return;
+            document.getElementById('detailContent').innerHTML = `
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="label">Student ID</span><span class="value">${student.resident_id}</span></div>
+                        <div class="detail-item"><span class="label">Full Name</span><span class="value" style="color:#8b7cf6;font-size:20px;">${student.name}</span></div>
+                        <div class="detail-item"><span class="label">Gender</span><span class="value">${student.gender || '-'}</span></div>
+                        <div class="detail-item"><span class="label">Contact</span><span class="value">${student.contact}</span></div>
+                        <div class="detail-item"><span class="label">Emergency Contact</span><span class="value">${student.emergency_contact || '-'}</span></div>
+                        <div class="detail-item"><span class="label">Email</span><span class="value">${student.email || '-'}</span></div>
+                        <div class="detail-item"><span class="label">CNIC</span><span class="value">${student.cnic || '-'}</span></div>
+                        <div class="detail-item"><span class="label">Username</span><span class="value">${student.username || '-'}</span></div>
+                        <div class="detail-item"><span class="label">Room</span><span class="value">${student.room || 'Not Assigned'}</span></div>
+                        <div class="detail-item"><span class="label">Status</span><span class="status ${student.status}" style="display:inline-block;margin-top:4px;">${student.status}</span></div>
+                        <div class="detail-item"><span class="label">Guardian</span><span class="value">${student.guardian_name || '-'}</span></div>
+                        <div class="detail-item"><span class="label">Guardian Contact</span><span class="value">${student.guardian_contact || '-'}</span></div>
+                    </div>
+                `;
+            document.getElementById('detailModal').classList.add('show');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.remove('show');
+        }
+
+        async function searchStudents(query) {
+            if (!query.trim()) { renderTable(allStudents); return; }
+            try {
+                const res = await fetch(`${API_URL}/residents/search?q=${query}`);
+                const data = await res.json();
+                if (data.success) renderTable(data.data);
+            } catch (e) { console.error(e); }
+        }
+
+        function openAddModal() {
+            isEditing = false;
+            editId = null;
+            document.getElementById('modalTitle').textContent = '➕ Add New Student';
+            document.getElementById('submitBtn').textContent = '💾 Save Student';
+            document.getElementById('studentForm').reset();
+            document.getElementById('studentModal').classList.add('show');
+        }
+
+        function openEditModal(student) {
+            if (student.status === 'vacated') {
+                showToast('❌ Cannot edit vacated student', 'error');
+                return;
+            }
+            isEditing = true;
+            editId = student.resident_id;
+            document.getElementById('modalTitle').textContent = '✏️ Edit Student';
+            document.getElementById('submitBtn').textContent = '💾 Update Student';
+            document.getElementById('name').value = student.name || '';
+            document.getElementById('gender').value = student.gender || '';
+            document.getElementById('contact').value = student.contact || '';
+            document.getElementById('emergency_contact').value = student.emergency_contact || '';
+            document.getElementById('email').value = student.email || '';
+            document.getElementById('cnic').value = student.cnic || '';
+            document.getElementById('guardian_name').value = student.guardian_name || '';
+            document.getElementById('guardian_contact').value = student.guardian_contact || '';
+            document.getElementById('room').value = student.room || '';
+            document.getElementById('allocation_date').value = '';
+            document.getElementById('username').value = student.username || '';
+            document.getElementById('status').value = student.status || 'active';
+            document.getElementById('studentModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('studentModal').classList.remove('show');
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('name').value,
+                gender: document.getElementById('gender').value,
+                contact: document.getElementById('contact').value,
+                emergency_contact: document.getElementById('emergency_contact').value,
+                email: document.getElementById('email').value,
+                cnic: document.getElementById('cnic').value,
+                guardian_name: document.getElementById('guardian_name').value,
+                guardian_contact: document.getElementById('guardian_contact').value,
+                room: document.getElementById('room').value,
+                allocation_date: document.getElementById('allocation_date').value,
+                username: document.getElementById('username').value,
+                status: document.getElementById('status').value,
+            };
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').textContent = 'Saving...';
+
+            try {
+                let url = `${API_URL}/residents`;
+                let method = 'POST';
+                if (isEditing && editId) {
+                    url = `${API_URL}/residents/${editId}`;
+                    method = 'PUT';
+                }
+                const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                const result = await res.json();
+                if (result.success) {
+                    closeModal();
+                    fetchStudents();
+                    showToast(isEditing ? '✅ Student updated!' : '✅ Student added!', 'success');
+                } else {
+                    showToast('❌ ' + (result.error || 'Failed to save'), 'error');
+                }
+            } catch (err) {
+                showToast('❌ Error: ' + err.message, 'error');
+            }
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').textContent = isEditing ? '💾 Update Student' : '💾 Save Student';
+        }
+
+        function openConfirmModal(id) {
+            const student = allStudents.find(s => s.resident_id === id);
+            if (!student || student.status === 'vacated') {
+                showToast('❌ This student is already vacated', 'error');
+                return;
+            }
+            deleteTargetId = id;
+            document.getElementById('confirmModal').classList.add('show');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmModal').classList.remove('show');
+            deleteTargetId = null;
+        }
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async function() {
+            if (!deleteTargetId) return;
+            try {
+                const res = await fetch(`${API_URL}/residents/${deleteTargetId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    closeConfirm();
+                    fetchStudents();
+                    showToast('✅ Student marked as Vacated!', 'success');
+                } else {
+                    showToast('❌ Delete failed: ' + (data.error || 'Unknown error'), 'error');
+                }
+            } catch (err) {
+                showToast('❌ Error: ' + err.message, 'error');
+            }
+        });
+
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('show');
+        });
+        document.getElementById('roomsModal').addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('show');
+        });
+
+        fetchStudents();
+    </script>
+</body>
+</html>

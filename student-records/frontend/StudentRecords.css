@@ -1,0 +1,143 @@
+/* Student Records - Black Background with Multicolor Theme */
+
+.student-records-container {
+  padding: 24px;
+  background: #0a0a0a;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+/* Error Message */
+.error-message {
+  background: #ff4466;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Header */
+.student-records-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00d4ff, #a855f7, #ff4466);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.page-subtitle {
+  color: #888;
+  font-size: 14px;
+  margin: 4px 0 0 0;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #00d4ff, #3b82f6);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 14px;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+}
+
+/* Stats Cards */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  border-left: 4px solid #888;
+}
+
+.stat-card.cyan {
+  border-left-color: #00d4ff;
+}
+.stat-card.cyan .stat-number {
+  color: #00d4ff;
+}
+
+.stat-card.green {
+  border-left-color: #00ff88;
+}
+.stat-card.green .stat-number {
+  color: #00ff88;
+}
+
+.stat-card.gold {
+  border-left-color: #ffaa00;
+}
+.stat-card.gold .stat-number {
+  color: #ffaa00;
+}
+
+.stat-card.purple {
+  border-left-color: #a855f7;
+}
+.stat-card.purple .stat-number {
+  color: #a855f7;
+}
+
+.stat-number {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.stat-label {
+  color: #888;
+  font-size: 14px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Search Bar */
+.search-bar {
+  margin-bottom: 24px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #00d4ff;
+}
+
+.search-input::placeholder {
+  color: #555;
+}
